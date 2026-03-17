@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TE QUIERO VRO</title>
+</head>
+<body>
+<h3>TE GUSTA EL PITO?</h3></h3>
+
+<input id="inputUser" placeholder="Escribe aquí" />
+<button onclick="preguntar()">Enviar</button>
+
+<p id="chatOutput"></p>
+
+<script>
+function preguntar() {
+    let resp = document.getElementById("inputUser").value;
+
+    // convertimos a minúscula (solo ASCII, tilde puede fallar)
+    resp = resp.toLowerCase();
+
+    // loop simulado: si no contiene "si", seguimos preguntando
+    while(!resp.includes("si")) {
+        alert("te gusta el pito"); // mostramos como en C++
+        resp = prompt("Escribe tu respuesta:");
+        if(resp === null) return; // si cancela
+        resp = resp.toLowerCase();
+    }
+
+    document.getElementById("chatOutput").innerText = "ya lo sabia bro :/";    
+}
+</script>
+</body>
+</html>
